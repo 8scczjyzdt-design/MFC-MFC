@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRFS | MIDDLESBROUGH</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020204;
+  --glass: rgba(255, 255, 255, 0.02);
+  --glass-stroke: rgba(255, 255, 255, 0.06);
+  --glass-hover: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --muted: #8e8e93;
+  --accent: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* COOLER DYNAMIC BACKGROUND */
+.bg-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #020204;
+  overflow: hidden;
+}
+
+.nebula {
+  position: absolute;
+  filter: blur(120px);
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: drift 25s infinite alternate ease-in-out;
+}
+
+.neb-1 { width: 600px; height: 600px; background: #fff; top: -10%; left: -5%; }
+.neb-2 { width: 500px; height: 500px; background: #444; bottom: -10%; right: -5%; animation-delay: -5s; }
+
+.bg-logo-fixed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55vh;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 50px) scale(1.1); }
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1000px;
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 20px;
+  padding: 12px 25px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links { display: flex; gap: 4px; }
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links button:hover, .nav-links button.active {
+  color: white;
+  background: rgba(255,255,255,0.05);
+}
+
+/* PAGE TRANSITIONS */
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-out;
+  max-width: 1200px;
+  margin: auto;
+  padding: 160px 30px 100px;
+}
+
+.page.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* COMPONENTS */
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 28px;
+  padding: 40px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -4px;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 0.9;
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--glass-stroke);
+}
+.item-row:last-child { border: none; }
+
+/* TROPHY SPECIFIC */
+.trophy-card {
+  text-align: center;
+  padding: 25px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.01);
+}
+.trophy-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+/* BUTTONS */
+.btn-primary {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  padding: 15px 35px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn-primary:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+
+<div class="bg-viewport">
+  <div class="nebula neb-1"></div>
+  <div class="nebula neb-2"></div>
+  <img src="image_2.png" class="bg-logo-fixed" alt="Middlesbrough Logo">
+</div>
+
+<nav>
+  <div style="font-weight: 900; letter-spacing: 1px;">VRFS</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home')">Overview</button>
+    <button onclick="showPage('leagues')">Leagues</button>
+    <button onclick="showPage('roster')">Roster</button>
+    <button onclick="showPage('trophies')">Trophies</button>
+    <button onclick="showPage('managers')">Managers</button>
+    <button onclick="showPage('discord')">Discord</button>
+  </div>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="home" class="page active">
+  <div class="hero-title">MIDDLESBROUGH</div>
+  <div class="glass-panel" style="max-width: 800px; margin: auto; text-align: center;">
+    <span class="label">Organization Hub</span>
+    <p style="font-size: 1.1rem; color: var(--muted); line-height: 1.8;">
+      The official operational dashboard for Middlesbrough VRFS. Track our active campaigns across VDL and global leagues, manage roster profiles, and view our historic trophy cabinet.
+    </p>
+  </div>
+</div>
+
+<!-- LEAGUES -->
+<div id="leagues" class="page">
+  <span class="label">Competition Pipeline</span>
+  <div class="grid">
+    <div class="glass-panel">
+      <div class="item-row">VDL PREM (MAJOR X POINTS)</div>
+      <div class="item-row">VDL CHAMPIONS (MAJOR X POINTS)</div>
+      <div class="item-row">VTO CHAMP</div>
+      <div class="item-row">VFL CHAMP</div>
+      <div class="item-row">VRLL UCL</div>
+      <div class="item-row">VRCL EUROPA</div>
+      <div class="item-row">VPL x VRFA PREM</div>
+      <div class="item-row">VBLL MAIN WC</div>
+      <div class="item-row">VRFA FA CUP</div>
+      <div class="item-row">VDL CUP MAIN</div>
+      <div class="item-row">VBLL EFL 3</div>
+    </div>
+    <div class="glass-panel">
+      <div class="item-row">VRLL CHAMP</div>
+      <div class="item-row">VBLL CHAMP</div>
+      <div class="item-row">VCFA CHAMP</div>
+      <div class="item-row">UVBL PREM</div>
+      <div class="item-row">VRDL PREM</div>
+      <div class="item-row">VUCL CARABAO CUP</div>
+      <div class="item-row">VRAL CHAMPIONS LEAGUE</div>
+      <div class="item-row">VRAL SUPER CUP</div>
+      <div class="item-row">VSL SD WC</div>
+      <div class="item-row">VRLL SD FA CUP</div>
+      <div class="item-row">SVL PREM (PROMOTED)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROSTER -->
+<div id="roster" class="page">
+  <span class="label">First Team Squad</span>
+  <div class="grid">
+    <div class="glass-panel">
+      <h3 style="margin-bottom: 25px;">Goalkeepers & Defense</h3>
+      <div class="item-row"><span>GK</span> @S14.</div>
+      <div class="item-row"><span>LB</span> @ItzDutch</div>
+      <div class="item-row"><span>LB</span> @DMPHY</div>
+      <div class="item-row"><span>CB</span> @TRIZZY LOWKEY</div>
+      <div class="item-row"><span>CB</span> @Kingz</div>
+      <div class="item-row"><span>RB</span> @ICARDI</div>
+      <div class="item-row"><span>RB</span> @AVID RETR0</div>
+    </div>
+    <div class="glass-panel">
+      <h3 style="margin-bottom: 25px;">Midfield & Attack</h3>
+      <div class="item-row"><span>CM</span> @Fuglas</div>
+      <div class="item-row"><span>CM</span> @SALAH.</div>
+      <div class="item-row"><span>CM</span> @LMX</div>
+      <div class="item-row"><span>LW</span> @India curry</div>
+      <div class="item-row"><span>LW</span> @Thierry Henry</div>
+      <div class="item-row"><span>RW</span> @Max Downman</div>
+      <div class="item-row"><span>RW</span> @JOYFUL</div>
+      <div class="item-row"><span>ST</span> @Breadcrumbs</div>
+      <div class="item-row"><span>ST</span> @tjez 🕷️</div>
+    </div>
+  </div>
+</div>
+
+<!-- TROPHIES -->
+<div id="trophies" class="page">
+  <span class="label">Honours & Cabinet</span>
+  <div class="grid">
+    <div class="trophy-card">
+      <span class="trophy-icon">🏆</span>
+      <h3>Sponsor Trophy x4</h3>
+      <p style="color: var(--muted); font-size: 0.8rem; margin-top: 5px;">Tournament Excellence</p>
+    </div>
+    <div class="trophy-card">
+      <span class="trophy-icon">🎖️</span>
+      <h3>VDL Recognition</h3>
+      <p style="color: var(--muted); font-size: 0.8rem; margin-top: 5px;">Historical Award</p>
+    </div>
+    <div class="trophy-card">
+      <span class="trophy-icon">📈</span>
+      <h3>SVL Promoted</h3>
+      <p style="color: var(--muted); font-size: 0.8rem; margin-top: 5px;">Season Advancement</p>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGERS -->
+<div id="managers" class="page">
+  <span class="label">Leadership</span>
+  <div class="grid">
+    <div class="glass-panel" style="text-align: center;">
+      <h2 style="font-weight: 800; margin-bottom: 5px;">@h.2033</h2>
+      <span class="label" style="color: #fff; margin: 0;">Club Owner</span>
+    </div>
+    <div class="glass-panel" style="text-align: center;">
+      <h2 style="font-weight: 800; margin-bottom: 5px;">@brolo0</h2>
+      <span class="label" style="color: #fff; margin: 0;">General Manager</span>
+    </div>
+    <div class="glass-panel" style="text-align: center;">
+      <h2 style="font-weight: 800; margin-bottom: 5px;">@salah.exe_</h2>
+      <span class="label" style="color: #fff; margin: 0;">Head of Staff</span>
+    </div>
+  </div>
+</div>
+
+<!-- DISCORD -->
+<div id="discord" class="page">
+  <div class="glass-panel" style="max-width: 600px; margin: auto; text-align: center;">
+    <span class="label">Community Node</span>
+    <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Official Discord</h2>
+    <p style="color: var(--muted); margin-bottom: 40px;">Join the Middlesbrough ecosystem for live fixtures and team communication.</p>
+    <a href="https://discord.gg/bddXW5Yrb" target="_blank" class="btn-primary">Connect to Server</a>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  // UI logic: Buttons
+  document.querySelectorAll('.nav-links button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.currentTarget.classList.add('active');
+
+  // UI logic: Pages
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+    setTimeout(() => {
+      if (page.id !== id) page.style.display = 'none';
+    }, 500);
+  });
+
+  const target = document.getElementById(id);
+  target.style.display = 'block';
+  setTimeout(() => {
+    target.classList.add('active');
+  }, 50);
+}
+</script>
+
+</body>
+</html>
